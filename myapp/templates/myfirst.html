@@ -1,0 +1,15 @@
+{% load static %}
+<html>
+    <link rel="stylesheet" href="{% static 'myglobal.css' %}">
+    <body>
+        {% include 'header.html' %}
+        <div class='info'>
+        <h1>Hello {{firstname}} {{lastname}} </h1>
+        <p>Hello, Good evening to the students.</p>
+        <h3>Click on this to open <a href="/members/">members</a></h3>
+        <h3 style="margin-bottom: 200px;">Check out here for the list <a href="/testing/">testing</a></h3></div>
+
+        
+        {% include 'footer.html' %}
+    </body>
+</html>

@@ -1,0 +1,42 @@
+<html>
+    
+    <body style="margin-top: 150px;">
+        {% include 'header.html' %}
+        
+        <ul>
+        {% for member in context2  %}
+        <li>{{member.firstname}}   {{member.lastname}}</li>
+        {% endfor %}
+        </ul>
+
+        <h1>Hello {{firstname}} {{lastname}}</h1>
+        <h2>Fruits List:</h2>
+        <ul>
+            {% for x in fruits %}
+            <li 
+            {% if forloop.first %}
+                style='background-color: orange;'
+            {% endif %}
+            >{{x}}</li>
+            {% endfor %}
+        </ul>
+        <ul>
+            {% for x in fruits %}
+            <li 
+            {% if forloop.last %}
+                style='background-color: blue;'
+            {% endif %}
+            >{{x}}</li>
+            {% endfor %}
+        </ul>
+        <h2>Details:</h2>
+        <p>City: {{ details.city}}</p>
+        <p>Age: {{ details.age}}</p>
+        <!-- <ul> 
+            {% for x in colors %}
+            <li>{{x}}</li>
+             {% endfor %}
+        </ul> -->
+        {% include 'footer.html' %}
+    </body>
+</html>

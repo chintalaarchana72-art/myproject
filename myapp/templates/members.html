@@ -1,0 +1,43 @@
+{% load static %}
+<html>
+
+<head>
+    <title>All Members</title>
+    <link rel="stylesheet" href="{% static 'members.css' %}">
+</head>
+<body>
+    {% include 'header.html' %}
+    <div style="margin-bottom: 100px;">
+    <h2>Project Members</h2>
+    <!-- <h2>Click on the id to get all the details</h2> -->
+    <!-- <table border="1">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Phone</th>
+        </tr> -->
+        <table border="1" cellpadding="10">
+        {% for member in members %}
+        <!-- <tr>
+            <td>{{ member.firstname }}</td>
+            <td>{{ member.lastname }}</td>
+            <td>{{member.phone}}</td>
+        </tr> -->
+        <tr>
+            <!-- <td><a href="/members/details/{{member.id}}">{{member.id}}</a></td> -->
+             <td>{{member.id}}</td>
+            <td>{{member.firstname}}</td>
+            <td>{{member.lastname}}</td>
+            <td>{{member.phone}}</td>
+            </tr>
+        {% endfor %}
+        </table>
+        
+    <!-- </table> -->
+     </div>
+     <a href="/add/">Add other members</a>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0; 
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .form-container h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'header.html' %}
+
+    <div class="form-wrapper">
+        <div class="form-container">
+            <h1>Students Form</h1>
+            <form method="post">
+                {% csrf_token %}
+                <label for="id">ID:</label>
+                <input type="text" name="id" required>
+
+                <label for="firstname">First Name:</label>
+                <input type="text" name="firstname" size="50" required>
+
+                <label for="lastname">Last Name:</label>
+                <input type="text" name="lastname" size="50" required>
+
+                <label for="phone">Phone:</label>
+                <input type="text" name="phone" size="50" required>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+
+</body>
+</html>
